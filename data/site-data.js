@@ -6,8 +6,7 @@
 window.SITE_DATA = {
   profile: {
     name: "Bo Zeng",
-    nativeName: "曾博",
-    role: "AI Researcher & Algorithm Engineer",
+    role: "AI Researcher",
     affiliation: "Ant Group (Ant Afu)",
     email: "Bobtsang1995@gmail.com",
     scholarUrl: "https://scholar.google.com/citations?user=7SBxa1wAAAAJ&hl=en",
