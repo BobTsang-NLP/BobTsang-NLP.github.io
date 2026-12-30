@@ -229,17 +229,26 @@
               `<button type="button" class="pub-link bibtex-toggle" data-bib="${p.id}">${ICONS.bibtex}BibTeX</button>`
             );
 
+            const figureHtml = p.figure
+              ? `<button type="button" class="pub-thumb-btn" data-fig-src="${p.figure}" data-fig-title="${escapeHtml(p.title)}" aria-label="Enlarge figure for ${escapeHtml(p.title)}">
+                  <img src="${p.figure}" alt="Overview figure for ${escapeHtml(p.title)}" loading="lazy" />
+                </button>`
+              : "";
+
             return `
-              <article class="pub-card">
-                <div class="pub-meta-row">
-                  <span class="venue-pill ${p.venueType}">${p.venue}</span>
-                  ${p.badge ? `<span class="role-badge">${p.badge}</span>` : ""}
+              <article class="pub-card${p.figure ? " has-figure" : ""}">
+                ${figureHtml}
+                <div class="pub-body">
+                  <div class="pub-meta-row">
+                    <span class="venue-pill ${p.venueType}">${p.venue}</span>
+                    ${p.badge ? `<span class="role-badge">${p.badge}</span>` : ""}
+                  </div>
+                  <h3 class="pub-title">${titleHtml}</h3>
+                  <p class="pub-authors">${formatAuthors(p.authors)}</p>
+                  <p class="pub-venue-detail">${p.venueDetail}</p>
+                  ${p.tldr ? `<p class="pub-tldr">${p.tldr}</p>` : ""}
+                  <div class="pub-actions">${actionLinks.join("")}</div>
                 </div>
-                <h3 class="pub-title">${titleHtml}</h3>
-                <p class="pub-authors">${formatAuthors(p.authors)}</p>
-                <p class="pub-venue-detail">${p.venueDetail}</p>
-                ${p.tldr ? `<p class="pub-tldr">${p.tldr}</p>` : ""}
-                <div class="pub-actions">${actionLinks.join("")}</div>
                 <div class="bibtex-box" id="bib-${p.id}">
                   <button type="button" class="bibtex-copy-btn" data-copy-bib="${p.id}">Copy</button>
                   <pre>${escapeHtml(p.bibtex)}</pre>
@@ -275,6 +284,16 @@
 
   if (pubContainer) {
     pubContainer.addEventListener("click", async (e) => {
+      const figBtn = e.target.closest(".pub-thumb-btn");
+      if (figBtn) {
+        const src = figBtn.getAttribute("data-fig-src");
+        const title = figBtn.getAttribute("data-fig-title") || "";
+        if (src && typeof window.openPaperLightbox === "function") {
+          window.openPaperLightbox(src, title);
+        }
+        return;
+      }
+
       const toggleBtn = e.target.closest(".bibtex-toggle");
       if (toggleBtn) {
         const id = toggleBtn.getAttribute("data-bib");
@@ -444,6 +463,26 @@
   const lightboxNext = document.getElementById("lightbox-next");
 
   let activePetIndex = 0;
+  let lightboxMode = "pet";
+
+  function hideLightbox() {
+    if (!lightboxEl) return;
+    lightboxEl.hidden = true;
+    lightboxEl.classList.remove("is-paper");
+    document.body.style.overflow = "";
+  }
+
+  window.openPaperLightbox = (src, title) => {
+    if (!lightboxEl) return;
+    lightboxMode = "paper";
+    lightboxEl.classList.add("is-paper");
+    lightboxImg.src = src;
+    lightboxImg.alt = title;
+    lightboxName.textContent = title;
+    lightboxCounter.textContent = "";
+    lightboxEl.hidden = false;
+    document.body.style.overflow = "hidden";
+  };
 
   if (petsGridEl && Array.isArray(data.pets)) {
     petsGridEl.innerHTML = data.pets
@@ -460,6 +499,8 @@
 
     function showLightbox(index) {
       if (!lightboxEl || !data.pets.length) return;
+      lightboxMode = "pet";
+      lightboxEl.classList.remove("is-paper");
       activePetIndex = (index + data.pets.length) % data.pets.length;
       const pet = data.pets[activePetIndex];
       lightboxImg.src = pet.src;
@@ -470,12 +511,6 @@
       document.body.style.overflow = "hidden";
     }
 
-    function hideLightbox() {
-      if (!lightboxEl) return;
-      lightboxEl.hidden = true;
-      document.body.style.overflow = "";
-    }
-
     petsGridEl.addEventListener("click", (e) => {
       const card = e.target.closest(".pet-card");
       if (!card) return;
@@ -484,8 +519,12 @@
     });
 
     if (lightboxClose) lightboxClose.addEventListener("click", hideLightbox);
-    if (lightboxPrev) lightboxPrev.addEventListener("click", () => showLightbox(activePetIndex - 1));
-    if (lightboxNext) lightboxNext.addEventListener("click", () => showLightbox(activePetIndex + 1));
+    if (lightboxPrev) lightboxPrev.addEventListener("click", () => {
+      if (lightboxMode === "pet") showLightbox(activePetIndex - 1);
+    });
+    if (lightboxNext) lightboxNext.addEventListener("click", () => {
+      if (lightboxMode === "pet") showLightbox(activePetIndex + 1);
+    });
 
     if (lightboxEl) {
       lightboxEl.addEventListener("click", (e) => {
@@ -496,8 +535,8 @@
     document.addEventListener("keydown", (e) => {
       if (!lightboxEl || lightboxEl.hidden) return;
       if (e.key === "Escape") hideLightbox();
-      else if (e.key === "ArrowLeft") showLightbox(activePetIndex - 1);
-      else if (e.key === "ArrowRight") showLightbox(activePetIndex + 1);
+      else if (lightboxMode === "pet" && e.key === "ArrowLeft") showLightbox(activePetIndex - 1);
+      else if (lightboxMode === "pet" && e.key === "ArrowRight") showLightbox(activePetIndex + 1);
     });
   }
 
