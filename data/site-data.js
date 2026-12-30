@@ -528,11 +528,11 @@ window.SITE_DATA = {
 
   pets: [
     { name: "Biubiu", src: "assets/pets/pet-1.jpg", alt: "Biubiu, a white cat wearing a red knit scarf" },
-    { name: "Trey", src: "assets/pets/pet-2.jpg", alt: "Trey, a tabby-and-white cat with airplane ears" },
-    { name: "Rice Ball", src: "assets/pets/pet-3.jpg", alt: "Rice Ball, a smiling corgi outdoors" },
-    { name: "Bubu", src: "assets/pets/pet-4.jpg", alt: "Bubu, a silver tabby cat wearing a red scarf" },
     { name: "Bonbon", src: "assets/pets/pet-5.jpg", alt: "Bonbon, a blue-eyed Siamese cat" },
+    { name: "Bubu", src: "assets/pets/pet-4.jpg", alt: "Bubu, a silver tabby cat wearing a red scarf" },
     { name: "Boss", src: "assets/pets/pet-6.jpg", alt: "Boss, a tabby-and-white cat lounging by the window" },
-    { name: "BBQ", src: "assets/pets/pet-7.jpg", alt: "BBQ, a chubby-cheeked golden British Shorthair cat" }
+    { name: "Trey", src: "assets/pets/pet-2.jpg", alt: "Trey, a tabby-and-white cat with airplane ears" },
+    { name: "BBQ", src: "assets/pets/pet-7.jpg?v=2", alt: "BBQ, a golden British Shorthair cat peeking out of a wooden cat house" },
+    { name: "Rice Ball", src: "assets/pets/pet-3.jpg?v=2", alt: "Rice Ball, a smiling corgi under pink cherry blossoms" }
   ]
 };
