@@ -23,38 +23,47 @@ window.SITE_DATA = {
   news: [
     {
       date: "2026.12",
+      emoji: "🎉",
       text: "First-author paper <strong>Separating Recovery from Localization: Activation Patching in Multilingual Math Reasoning</strong> accepted to <strong>NAACL 2027</strong>! Also released our first-author VLM interpretability preprint <strong>Looked Up, Not Reconstructed</strong>."
     },
     {
       date: "2026.09",
+      emoji: "🎉",
       text: "Three papers accepted to <strong>EMNLP 2026</strong>, including two first-author works: <strong>InertiaKV</strong> (Main) on decoding-time KV cache eviction and <strong>CulturalMenuBench</strong> (Findings), plus <strong>HalloMTBench</strong> (Main)."
     },
     {
       date: "2026.07",
+      emoji: "🚀",
       text: "Joined <strong>Ant Group (Ant Afu)</strong> focusing on Agentic SFT &amp; RL; released <strong>LISA</strong> (Linear-Indexed Sparse Attention) on arXiv."
     },
     {
       date: "2026.05",
+      emoji: "🎉",
       text: "Two papers accepted to <strong>ACL 2026</strong>: <strong>M²PO</strong> (Main) for fine-grained translation preference optimization and <strong>ProbeRAG</strong> (Findings) on latent probing for faithful RAG."
     },
     {
       date: "2026.04",
+      emoji: "🎉",
       text: "<strong>CulturALL</strong> accepted to <strong>IJCNLP-AACL</strong> and <strong>NMGE</strong> accepted to <strong>IEEE ICASSP 2026</strong>."
     },
     {
       date: "2026.01",
+      emoji: "💼",
       text: "Transitioned to <strong>Alibaba Cloud (ATH-MaaS)</strong> working on Tongyi Multilingual LLMs and <strong>Qwen-MT</strong>."
     },
     {
       date: "2025.09",
+      emoji: "🏆",
       text: "Our <strong>Marco-MT</strong> system won <strong>6 First-Place</strong> finishes in the WMT 2025 constrained tracks, ranking <strong>#1 in En→Zh human evaluation</strong>."
     },
     {
       date: "2025.05",
+      emoji: "🎉",
       text: "Two papers accepted to <strong>ACL 2025 Main</strong>: first-author <strong>Marco-Bench-MIF</strong> (30-language instruction-following benchmark) and <strong>Marco-o1 v2</strong>."
     },
     {
       date: "2024.12",
+      emoji: "🚀",
       text: "Released <strong>Marco-LLM</strong> (co-first author) and <strong>Marco-o1</strong> open reasoning model, surpassing 200+ citations on Google Scholar."
     }
   ],
@@ -483,6 +492,15 @@ window.SITE_DATA = {
       school: "Nanjing University of Posts and Telecommunications (NJUPT)",
       degree: "B.Eng. in Information Engineering",
       period: "2013.09 – 2017.06"
+    }
+  ],
+
+  service: [
+    {
+      role: "Conference Reviewer",
+      period: "2025 – Present",
+      venues: ["ACL", "EMNLP", "NAACL", "COLING", "CVPR"],
+      note: "Serving as a regular peer reviewer since ACL 2025."
     }
   ],
 
