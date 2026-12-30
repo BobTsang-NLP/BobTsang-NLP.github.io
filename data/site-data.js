@@ -524,5 +524,15 @@ window.SITE_DATA = {
       title: "Top 1 (7B Tier) on Regional Multilingual LLM Leaderboards",
       detail: "Ranked #1 among 7B models across the Open Arabic LLM Leaderboard, La Leaderboard, and SEA Leaderboard."
     }
+  ],
+
+  pets: [
+    { name: "Biubiu", src: "assets/pets/pet-1.jpg", alt: "Biubiu, a white cat wearing a red knit scarf" },
+    { name: "Trey", src: "assets/pets/pet-2.jpg", alt: "Trey, a tabby-and-white cat with airplane ears" },
+    { name: "Rice Ball", src: "assets/pets/pet-3.jpg", alt: "Rice Ball, a smiling corgi outdoors" },
+    { name: "Bubu", src: "assets/pets/pet-4.jpg", alt: "Bubu, a silver tabby cat wearing a red scarf" },
+    { name: "Bonbon", src: "assets/pets/pet-5.jpg", alt: "Bonbon, a blue-eyed Siamese cat" },
+    { name: "Boss", src: "assets/pets/pet-6.jpg", alt: "Boss, a tabby-and-white cat lounging by the window" },
+    { name: "BBQ", src: "assets/pets/pet-7.jpg", alt: "BBQ, a chubby-cheeked golden British Shorthair cat" }
   ]
 };
