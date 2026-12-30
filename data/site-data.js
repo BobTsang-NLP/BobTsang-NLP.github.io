@@ -79,6 +79,7 @@ window.SITE_DATA = {
       venueType: "conference",
       badge: "First Author",
       selected: true,
+      figure: "assets/papers/fig-naacl2027.png",
       topics: ["efficiency", "reasoning", "multilingual"],
       tldr: "Controlled multilingual math experiments show that answer recovery through activation patching alone is insufficient evidence for locating the original failure.",
       links: {},
@@ -99,6 +100,7 @@ window.SITE_DATA = {
       venueType: "preprint",
       badge: "First Author",
       selected: true,
+      figure: "assets/papers/fig-lookedup.png",
       topics: ["efficiency", "multimodal"],
       tldr: "Shows via mechanistic probing that VLMs dynamically look up each bounding-box coordinate from vision encoder keys/values at the exact step it is decoded, rather than reconstructing from internal coordinate grids.",
       links: {
@@ -121,6 +123,7 @@ window.SITE_DATA = {
       venueType: "conference",
       badge: "First Author",
       selected: true,
+      figure: "assets/papers/fig-inertiKV.png",
       topics: ["efficiency"],
       tldr: "Demonstrates that EMA temporal aggregation dominates aggressive decoding-time KV eviction; introduces InertiaKV, InertiaKV-Lazy (1.34–1.46× decode throughput), and Score-Free decoding.",
       links: {
@@ -144,6 +147,7 @@ window.SITE_DATA = {
       venueType: "conference",
       badge: "First Author",
       selected: true,
+      figure: "assets/papers/fig-culturalmenu.png",
       topics: ["multimodal"],
       tldr: "Multimodal benchmark probing whether LMMs possess grounded procedural and cultural culinary understanding beyond surface visual matching.",
       links: {
@@ -310,11 +314,13 @@ window.SITE_DATA = {
       venueType: "conference",
       badge: "First Author",
       selected: true,
+      figure: "assets/papers/fig-mif.png",
       topics: ["multilingual", "multimodal"],
       tldr: "Deeply localized multilingual instruction-following benchmark spanning 30 languages via Lexical, Topical, and Pragmatic adaptation, revealing 25–35% cross-lingual gaps.",
       links: {
         paper: "https://aclanthology.org/2025.acl-long.1172/",
-        arxiv: "https://arxiv.org/abs/2507.11882"
+        arxiv: "https://arxiv.org/abs/2507.11882",
+        code: "https://github.com/AIDC-AI/Marco-Bench-MIF"
       },
       bibtex: `@inproceedings{zeng2025marcobenchmif,
   title={Marco-Bench-MIF: On Multilingual Instruction-Following Capability of Large Language Models},
@@ -403,6 +409,7 @@ window.SITE_DATA = {
       venueType: "preprint",
       badge: "200+ Citations",
       selected: true,
+      figure: "assets/papers/fig-marco-o1.png",
       topics: ["reasoning"],
       tldr: "Open reasoning model extending CoT fine-tuning, MCTS search, and reflection beyond deterministic math/code into open-ended problem solving.",
       links: {
