@@ -316,6 +316,22 @@
       .join("");
   }
 
+  const internEl = document.getElementById("internships-list");
+  if (internEl && Array.isArray(data.internships)) {
+    internEl.innerHTML = data.internships
+      .map(
+        (item) => `
+        <div class="edu-item">
+          <div>
+            <div class="edu-school">${item.org}</div>
+            <div class="edu-degree">${item.role} · ${item.focus}</div>
+          </div>
+          <span class="exp-period">${item.period}</span>
+        </div>`
+      )
+      .join("");
+  }
+
   const eduEl = document.getElementById("education-list");
   if (eduEl) {
     eduEl.innerHTML = data.education
