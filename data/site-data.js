@@ -434,7 +434,7 @@ window.SITE_DATA = {
   experience: [
     {
       org: "Ant Group (Ant Afu)",
-      role: "AI Researcher & Algorithm Engineer",
+      role: "AI Researcher",
       focus: "Agentic SFT & Reinforcement Learning",
       period: "2026.07 – Present"
     },
@@ -455,7 +455,10 @@ window.SITE_DATA = {
       role: "Senior NLP Algorithm Engineer",
       focus: "AIGC Content Safety, RAG & Model Compression",
       period: "2022.06 – 2024.05"
-    },
+    }
+  ],
+
+  internships: [
     {
       org: "Tencent",
       role: "NLP Algorithm Intern",
