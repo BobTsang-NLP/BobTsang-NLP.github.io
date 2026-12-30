@@ -101,10 +101,14 @@
         </div>
 
         <div class="hero-portrait-col">
-          <div class="portrait-frame">
-            <img src="assets/avatar.jpg" alt="Bo Zeng in front of Osaka Castle" loading="eager" />
-          </div>
-          <span class="portrait-caption">Osaka Castle, Japan</span>
+          <button type="button" id="portrait-toggle" class="portrait-frame portrait-flip" aria-label="Switch between formal portrait and casual Osaka Castle photo" aria-pressed="false">
+            <img class="portrait-img portrait-formal" src="assets/avatar-formal.jpg" alt="Bo Zeng portrait" loading="eager" />
+            <img class="portrait-img portrait-casual" src="assets/avatar.jpg" alt="Bo Zeng in front of Osaka Castle" loading="eager" />
+          </button>
+          <span class="portrait-caption">
+            <span class="caption-formal">hover or click to flip</span>
+            <span class="caption-casual">Osaka Castle, Japan</span>
+          </span>
         </div>
       </div>
 

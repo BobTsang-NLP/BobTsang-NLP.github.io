@@ -43,6 +43,17 @@
   }
 
   /* ------------------------------------------------------------------------
+     Portrait Flip Toggle (Formal <-> Casual Osaka Castle)
+     ------------------------------------------------------------------------ */
+  const portraitToggle = document.getElementById("portrait-toggle");
+  if (portraitToggle) {
+    portraitToggle.addEventListener("click", () => {
+      const flipped = portraitToggle.classList.toggle("is-flipped");
+      portraitToggle.setAttribute("aria-pressed", String(flipped));
+    });
+  }
+
+  /* ------------------------------------------------------------------------
      Copy Email Button
      ------------------------------------------------------------------------ */
   const copyEmailBtn = document.getElementById("copy-email-btn");
