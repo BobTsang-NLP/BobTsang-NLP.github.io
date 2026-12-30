@@ -386,6 +386,76 @@
   }
 
   /* ------------------------------------------------------------------------
+     Beyond Research: Pet Gallery & Lightbox
+     ------------------------------------------------------------------------ */
+  const petsGridEl = document.getElementById("pets-grid");
+  const lightboxEl = document.getElementById("lightbox");
+  const lightboxImg = document.getElementById("lightbox-img");
+  const lightboxName = document.getElementById("lightbox-name");
+  const lightboxCounter = document.getElementById("lightbox-counter");
+  const lightboxClose = document.getElementById("lightbox-close");
+  const lightboxPrev = document.getElementById("lightbox-prev");
+  const lightboxNext = document.getElementById("lightbox-next");
+
+  let activePetIndex = 0;
+
+  if (petsGridEl && Array.isArray(data.pets)) {
+    petsGridEl.innerHTML = data.pets
+      .map(
+        (pet, idx) => `
+        <button type="button" class="pet-card" data-pet-index="${idx}" aria-label="View photo of ${pet.name}">
+          <div class="pet-img-wrap">
+            <img src="${pet.src}" alt="${pet.alt}" loading="lazy" />
+          </div>
+          <span class="pet-name">${pet.name}</span>
+        </button>`
+      )
+      .join("");
+
+    function showLightbox(index) {
+      if (!lightboxEl || !data.pets.length) return;
+      activePetIndex = (index + data.pets.length) % data.pets.length;
+      const pet = data.pets[activePetIndex];
+      lightboxImg.src = pet.src;
+      lightboxImg.alt = pet.alt;
+      lightboxName.textContent = pet.name;
+      lightboxCounter.textContent = `${activePetIndex + 1} / ${data.pets.length}`;
+      lightboxEl.hidden = false;
+      document.body.style.overflow = "hidden";
+    }
+
+    function hideLightbox() {
+      if (!lightboxEl) return;
+      lightboxEl.hidden = true;
+      document.body.style.overflow = "";
+    }
+
+    petsGridEl.addEventListener("click", (e) => {
+      const card = e.target.closest(".pet-card");
+      if (!card) return;
+      const idx = Number(card.getAttribute("data-pet-index"));
+      if (!Number.isNaN(idx)) showLightbox(idx);
+    });
+
+    if (lightboxClose) lightboxClose.addEventListener("click", hideLightbox);
+    if (lightboxPrev) lightboxPrev.addEventListener("click", () => showLightbox(activePetIndex - 1));
+    if (lightboxNext) lightboxNext.addEventListener("click", () => showLightbox(activePetIndex + 1));
+
+    if (lightboxEl) {
+      lightboxEl.addEventListener("click", (e) => {
+        if (e.target === lightboxEl) hideLightbox();
+      });
+    }
+
+    document.addEventListener("keydown", (e) => {
+      if (!lightboxEl || lightboxEl.hidden) return;
+      if (e.key === "Escape") hideLightbox();
+      else if (e.key === "ArrowLeft") showLightbox(activePetIndex - 1);
+      else if (e.key === "ArrowRight") showLightbox(activePetIndex + 1);
+    });
+  }
+
+  /* ------------------------------------------------------------------------
      Active Navigation Highlight on Scroll
      ------------------------------------------------------------------------ */
   const navLinks = Array.from(document.querySelectorAll(".nav-links a"));

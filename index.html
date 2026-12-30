@@ -68,7 +68,8 @@
               and probing how LLMs and VLMs compute internally to make inference faster and more faithful.
             </p>
             <p>
-              Outside of research, I share my home with six cats and a dog—easily the most chaotic multi-agent system I have to align—and unwind by working out and swimming.
+              Outside of research, I share my home with <a class="bio-link" href="#pets">six cats and a dog</a>—easily
+              the most chaotic multi-agent system I have to align—and unwind by working out and swimming.
             </p>
           </div>
 
@@ -174,7 +175,30 @@
       <div id="projects-grid" class="projects-grid"></div>
       <ul id="honors-list" class="honors-list"></ul>
     </section>
+
+    <!-- Beyond Research: The Multi-Agent System -->
+    <section id="pets" class="section">
+      <div class="section-header">
+        <h2 class="section-title">Beyond Research</h2>
+        <span class="section-subtitle">The Multi-Agent System · 6 cats, 1 corgi</span>
+      </div>
+      <div id="pets-grid" class="pets-grid"></div>
+    </section>
   </main>
+
+  <!-- Minimal Lightbox Modal for Pet Gallery -->
+  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="Photo viewer" hidden>
+    <button type="button" class="lightbox-close" id="lightbox-close" aria-label="Close viewer">&times;</button>
+    <button type="button" class="lightbox-nav lightbox-prev" id="lightbox-prev" aria-label="Previous photo">&#8249;</button>
+    <figure class="lightbox-figure">
+      <img id="lightbox-img" src="" alt="" />
+      <figcaption class="lightbox-caption">
+        <span id="lightbox-name"></span>
+        <span id="lightbox-counter" class="lightbox-counter"></span>
+      </figcaption>
+    </figure>
+    <button type="button" class="lightbox-nav lightbox-next" id="lightbox-next" aria-label="Next photo">&#8250;</button>
+  </div>
 
   <footer class="site-footer">
     <div class="container footer-inner">
