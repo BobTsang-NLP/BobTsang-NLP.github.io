@@ -27,8 +27,8 @@
   --shadow-sm: 0 1px 2px rgba(24, 24, 27, 0.04);
   --shadow-md: 0 10px 28px rgba(24, 24, 27, 0.06);
 
-  --font-serif: 'Newsreader', Georgia, 'Times New Roman', serif;
-  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-serif: 'Source Serif 4', Georgia, 'Times New Roman', serif;
+  --font-sans: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
 
   --max-w: 880px;
@@ -78,9 +78,10 @@ body {
   margin: 0;
   background-color: var(--bg);
   color: var(--ink);
-  font-family: var(--font-sans);
-  font-size: 15.5px;
+  font-family: var(--font-serif);
+  font-size: 16.5px;
   line-height: 1.72;
+  font-optical-sizing: auto;
   transition: background-color 0.25s ease, color 0.25s ease;
 }
 
@@ -100,7 +101,7 @@ img {
 }
 
 button {
-  font-family: inherit;
+  font-family: var(--font-sans);
   cursor: pointer;
 }
 
@@ -170,8 +171,9 @@ button {
 .nav-links a {
   display: inline-block;
   padding: 5px 10px;
-  font-size: 0.875rem;
-  font-weight: 450;
+  font-family: var(--font-sans);
+  font-size: 0.86rem;
+  font-weight: 500;
   color: var(--ink-secondary);
   border-radius: var(--radius-sm);
 }
@@ -216,14 +218,14 @@ button {
    Hero / About Section
    ========================================================================== */
 .hero {
-  padding: 38px 0 34px;
+  padding: 46px 0 36px;
 }
 
 .hero-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 232px;
-  gap: 44px;
-  align-items: start;
+  grid-template-columns: minmax(0, 1fr) 216px;
+  gap: 48px;
+  align-items: center;
 }
 
 .hero-name-row {
@@ -236,55 +238,41 @@ button {
 .hero-name {
   margin: 0;
   font-family: var(--font-serif);
-  font-size: 2.55rem;
+  font-size: 2.65rem;
   font-weight: 600;
-  line-height: 1.12;
+  line-height: 1.1;
   letter-spacing: -0.025em;
   color: var(--ink);
 }
 
-.hero-native {
-  font-family: var(--font-sans);
-  font-size: 1.15rem;
-  font-weight: 400;
-  color: var(--ink-muted);
-  letter-spacing: 0.04em;
-}
-
 .hero-role {
-  margin: 8px 0 0;
-  font-size: 0.935rem;
-  color: var(--ink-secondary);
+  margin: 10px 0 0;
+  font-family: var(--font-sans);
+  font-size: 0.94rem;
+  color: var(--ink-muted);
   font-weight: 500;
+  letter-spacing: -0.005em;
 }
 
 .hero-role .sep {
-  margin: 0 6px;
-  color: var(--ink-muted);
+  margin: 0 7px;
+  color: var(--border-strong);
 }
 
 .hero-bio {
-  margin-top: 16px;
+  margin-top: 20px;
   color: var(--ink-secondary);
-  font-size: 0.95rem;
+  font-family: var(--font-serif);
+  font-size: 1.055rem;
+  line-height: 1.76;
 }
 
 .hero-bio p {
-  margin: 0 0 13px;
+  margin: 0 0 14px;
 }
 
 .hero-bio p:last-child {
   margin-bottom: 0;
-}
-
-.hero-bio strong {
-  color: var(--ink);
-  font-weight: 600;
-}
-
-.hero-bio em {
-  font-style: italic;
-  color: var(--ink);
 }
 
 /* Social & Contact Links */
@@ -301,7 +289,8 @@ button {
   align-items: center;
   gap: 7px;
   padding: 7px 13px;
-  font-size: 0.86rem;
+  font-family: var(--font-sans);
+  font-size: 0.845rem;
   font-weight: 500;
   color: var(--ink);
   background: var(--surface);
@@ -440,7 +429,8 @@ button {
 }
 
 .section-subtitle {
-  font-size: 0.84rem;
+  font-family: var(--font-sans);
+  font-size: 0.82rem;
   color: var(--ink-muted);
 }
 
@@ -461,7 +451,8 @@ button {
   grid-template-columns: 74px minmax(0, 1fr);
   gap: 16px;
   align-items: baseline;
-  font-size: 0.935rem;
+  font-size: 0.985rem;
+  line-height: 1.66;
 }
 
 .news-item.is-hidden {
@@ -655,9 +646,10 @@ button {
 
 .pub-title {
   margin: 0 0 6px;
-  font-size: 1.01rem;
+  font-family: var(--font-serif);
+  font-size: 1.07rem;
   font-weight: 600;
-  line-height: 1.42;
+  line-height: 1.38;
   color: var(--ink);
 }
 
@@ -671,7 +663,8 @@ button {
 
 .pub-authors {
   margin: 0;
-  font-size: 0.875rem;
+  font-family: var(--font-sans);
+  font-size: 0.855rem;
   line-height: 1.55;
   color: var(--ink-secondary);
 }
@@ -686,17 +679,19 @@ button {
 
 .pub-venue-detail {
   margin: 4px 0 0;
-  font-size: 0.82rem;
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
   color: var(--ink-muted);
   font-style: italic;
 }
 
 .pub-tldr {
-  margin: 8px 0 0;
-  font-size: 0.855rem;
-  line-height: 1.58;
+  margin: 9px 0 0;
+  font-family: var(--font-serif);
+  font-size: 0.92rem;
+  line-height: 1.62;
   color: var(--ink-secondary);
-  padding-left: 10px;
+  padding-left: 11px;
   border-left: 2px solid var(--border-strong);
 }
 
@@ -828,21 +823,23 @@ button {
 
 .exp-org {
   margin: 0;
-  font-size: 1.02rem;
+  font-family: var(--font-sans);
+  font-size: 0.97rem;
   font-weight: 600;
   color: var(--ink);
 }
 
 .exp-period {
   font-family: var(--font-mono);
-  font-size: 0.79rem;
+  font-size: 0.78rem;
   color: var(--ink-muted);
   white-space: nowrap;
 }
 
 .exp-role-line {
   margin: 2px 0 0;
-  font-size: 0.875rem;
+  font-family: var(--font-sans);
+  font-size: 0.86rem;
   color: var(--accent);
   font-weight: 500;
 }
@@ -897,15 +894,17 @@ button {
 }
 
 .edu-school {
+  font-family: var(--font-sans);
   font-weight: 600;
   color: var(--ink);
-  font-size: 0.95rem;
+  font-size: 0.94rem;
 }
 
 .edu-degree {
+  font-family: var(--font-sans);
   color: var(--ink-secondary);
-  font-size: 0.88rem;
-  margin-top: 1px;
+  font-size: 0.86rem;
+  margin-top: 2px;
 }
 
 /* ==========================================================================
@@ -944,8 +943,9 @@ button {
 }
 
 .project-name {
+  font-family: var(--font-sans);
   font-weight: 600;
-  font-size: 0.98rem;
+  font-size: 0.96rem;
   color: var(--ink);
 }
 
@@ -965,8 +965,9 @@ button {
 
 .project-desc {
   margin: 0;
-  font-size: 0.865rem;
-  line-height: 1.56;
+  font-family: var(--font-serif);
+  font-size: 0.92rem;
+  line-height: 1.6;
   color: var(--ink-secondary);
 }
 
@@ -995,13 +996,15 @@ button {
 }
 
 .honor-title {
+  font-family: var(--font-sans);
   font-weight: 600;
-  font-size: 0.935rem;
+  font-size: 0.92rem;
   color: var(--ink);
 }
 
 .honor-detail {
-  font-size: 0.865rem;
+  font-family: var(--font-serif);
+  font-size: 0.92rem;
   color: var(--ink-secondary);
   margin-top: 2px;
 }
@@ -1013,7 +1016,8 @@ button {
   margin-top: 24px;
   padding: 28px 0 42px;
   border-top: 1px solid var(--border);
-  font-size: 0.82rem;
+  font-family: var(--font-sans);
+  font-size: 0.81rem;
   color: var(--ink-muted);
 }
 
